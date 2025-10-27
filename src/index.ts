@@ -1,26 +1,7 @@
 import { Hono } from "hono";
-import { McpServer, StreamableHttpTransport } from "mcp-lite";
-import { z } from "zod";
+import httpHandler from "./mcp";
 
-const mcp = new McpServer({
-  name: "starter-mcp-lite-server",
-  version: "1.0.0",
-  schemaAdapter: (schema) => z.toJSONSchema(schema as z.ZodType),
-});
 
-mcp.tool("sum", {
-  description: "Adds two numbers together",
-  inputSchema: z.object({
-    a: z.number(),
-    b: z.number(),
-  }),
-  handler: (args) => ({
-    content: [{ type: "text", text: String(args.a + args.b) }],
-  }),
-});
-
-const transport = new StreamableHttpTransport();
-const httpHandler = transport.bind(mcp);
 
 const app = new Hono();
 
